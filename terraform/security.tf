@@ -1,10 +1,10 @@
 resource "aws_security_group" "ec2" {
-  name        = "incident-platform-ec2-sg"
+  name        = "${var.project}-ec2-sg"
   description = "Allow SSH and k3s API from my IP"
   vpc_id      = aws_vpc.main.id
 
   tags = {
-    Name = "incident-platform-ec2-sg"
+    Name = "${var.project}-ec2-sg"
   }
 }
 
@@ -34,12 +34,12 @@ resource "aws_vpc_security_group_egress_rule" "ec2_all_out" {
 }
 
 resource "aws_security_group" "rds" {
-  name        = "incident-platform-rds-sg"
+  name        = "${var.project}-rds-sg"
   description = "Allow PostgreSQL from EC2 only"
   vpc_id      = aws_vpc.main.id
 
   tags = {
-    Name = "incident-platform-rds-sg"
+    Name = "${var.project}-rds-sg"
   }
 }
 

@@ -1,18 +1,18 @@
 resource "aws_db_subnet_group" "main" {
-  name       = "incident-platform-db-subnet-group"
+  name       = "${var.project}-db-subnet-group"
   subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]
   tags = {
-    Name = "incident-platform-db-subnet-group"
+    Name = "${var.project}-db-subnet-group"
   }
 }
 
 resource "aws_db_instance" "main" {
-  identifier                  = "incident-platform-db"
+  identifier                  = "${var.project}-db"
   db_name                     = "incidents"
   allocated_storage           = 20
   engine                      = "postgres"
-  engine_version              = "18"
-  instance_class              = "db.t3.micro"
+  engine_version              = var.db_engine_version
+  instance_class              = var.db_instance_class
   storage_type                = "gp3"
   username                    = "incident_admin"
   manage_master_user_password = true
@@ -25,6 +25,6 @@ resource "aws_db_instance" "main" {
   vpc_security_group_ids = [aws_security_group.rds.id]
 
   tags = {
-    Name = "incident-platform-db"
+    Name = "${var.project}-db"
   }
 }
