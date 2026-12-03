@@ -3,7 +3,7 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
   enable_dns_support   = true
   tags = {
-    Name = "incident-platform-vpc"
+    Name = "${var.project}-vpc"
   }
 }
 
@@ -17,7 +17,7 @@ resource "aws_subnet" "public_a" {
 
 
   tags = {
-    Name = "incident-platform-public-a"
+    Name = "${var.project}-public-a"
   }
 }
 resource "aws_subnet" "public_b" {
@@ -26,7 +26,7 @@ resource "aws_subnet" "public_b" {
   availability_zone       = "eu-central-1b"
   map_public_ip_on_launch = true
   tags = {
-    Name = "incident-platform-public-b"
+    Name = "${var.project}-public-b"
   }
 }
 
@@ -36,7 +36,7 @@ resource "aws_subnet" "private_a" {
   availability_zone = "eu-central-1a"
 
   tags = {
-    Name = "incident-platform-private-a"
+    Name = "${var.project}-private-a"
   }
 }
 resource "aws_subnet" "private_b" {
@@ -45,7 +45,7 @@ resource "aws_subnet" "private_b" {
   availability_zone = "eu-central-1b"
 
   tags = {
-    Name = "incident-platform-private-b"
+    Name = "${var.project}-private-b"
   }
 }
 
@@ -53,7 +53,7 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "incident-platform-igw"
+    Name = "${var.project}-igw"
   }
 }
 
@@ -66,14 +66,14 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name = "incident-platform-public-rt"
+    Name = "${var.project}-public-rt"
   }
 }
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
   tags = {
-    Name = "incident-platform-private-rt"
+    Name = "${var.project}-private-rt"
   }
 }
 

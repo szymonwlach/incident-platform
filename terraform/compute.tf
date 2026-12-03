@@ -18,13 +18,13 @@ data "aws_ami" "ubuntu" {
 
 
 resource "aws_key_pair" "k3s" {
-  key_name   = "incident-platform-key"
-  public_key = file("~/.ssh/incident-platform.pub")
+  key_name   = "${var.project}-key"
+  public_key = file(var.ssh_public_key_path)
 }
 
 resource "aws_instance" "k3s" {
   ami                    = data.aws_ami.ubuntu.id
-  instance_type          = "t3.small"
+  instance_type          = var.instance_type
   subnet_id              = aws_subnet.public_a.id
   vpc_security_group_ids = [aws_security_group.ec2.id]
   key_name               = aws_key_pair.k3s.key_name
@@ -35,6 +35,6 @@ resource "aws_instance" "k3s" {
   }
 
   tags = {
-    Name = "incident-platform-k3s"
+    Name = "${var.project}-k3s"
   }
 }
