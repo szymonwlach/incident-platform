@@ -13,3 +13,4 @@ __pycache__/
 # Keys
 *.pem
 *.key
+ansible/inventory.ini
