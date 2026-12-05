@@ -1,0 +1,12 @@
+
+- name: Configure k3s node
+  hosts: k3s
+  become: true
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name:
+          - postgresql-client
+          - curl
+        state: present
+        update_cache: true
