@@ -10,3 +10,8 @@
           - curl
         state: present
         update_cache: true
+
+    - name: Install k3s
+      ansible.builtin.shell: curl -sfL https://get.k3s.io | sh -s - --tls-san {{ inventory_hostname}}
+      args:
+        creates: /usr/local/bin/k3s
